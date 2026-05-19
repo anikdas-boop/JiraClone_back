@@ -35,7 +35,7 @@ namespace JiraClone.Controllers
             var user = new AppUser
             {
                 Email = model.Email,
-                UserName = model.Email, // Reusing email as username
+                UserName = model.Email, 
                 SecurityStamp = Guid.NewGuid().ToString()
             };
 
@@ -43,13 +43,11 @@ namespace JiraClone.Controllers
             if (!result.Succeeded)
                 return StatusCode(StatusCodes.Status500InternalServerError, "User creation failed.");
 
-            // Create roles if they don't exist yet (useful for first-time setup)
             if (!await _roleManager.RoleExistsAsync("Admin"))
                 await _roleManager.CreateAsync(new IdentityRole("Admin"));
             if (!await _roleManager.RoleExistsAsync("User"))
                 await _roleManager.CreateAsync(new IdentityRole("User"));
 
-            // Assign role
             var roleToAssign = model.Role == "Admin" ? "Admin" : "User";
             await _userManager.AddToRoleAsync(user, roleToAssign);
 
@@ -97,7 +95,7 @@ namespace JiraClone.Controllers
             var token = new JwtSecurityToken(
                 issuer: jwtSettings["ValidIssuer"],
                 audience: jwtSettings["ValidAudience"],
-                expires: DateTime.Now.AddHours(3), // Token valid for 3 hours
+                expires: DateTime.Now.AddHours(3),
                 claims: claims,
                 signingCredentials: new SigningCredentials(authSigningKey, SecurityAlgorithms.HmacSha256)
             );

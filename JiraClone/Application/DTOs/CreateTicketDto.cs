@@ -14,7 +14,6 @@ namespace JiraClone.Application.DTOs
         [Required]
         public int StatusId { get; set; }
 
-        // Admin can pick anyone, or leave it blank
         public string? AssignedToUserId { get; set; }
     }
 }

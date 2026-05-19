@@ -14,7 +14,6 @@ namespace JiraClone.Controllers
 
         private readonly ITicketService _ticketService;
 
-        // Inject the Interface, not the DbContext
         public TicketsController(ITicketService ticketService)
         {
             _ticketService = ticketService;
@@ -52,7 +51,7 @@ namespace JiraClone.Controllers
             }
             catch (Exception ex)
             {
-                return BadRequest(ex.Message); // Catches the "user does not exist" exception from the service
+                return BadRequest(ex.Message); 
             }
         }
 
@@ -77,7 +76,7 @@ namespace JiraClone.Controllers
             }
             catch (UnauthorizedAccessException ex)
             {
-                return Forbid(ex.Message); // Returns 403 Forbidden if wrong user
+                return Forbid(ex.Message); 
             }
         }
 
